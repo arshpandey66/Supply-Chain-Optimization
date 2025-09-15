@@ -1,0 +1,82 @@
+# Supply Chain Optimization: Capacitated Plant Location Model
+
+## Overview
+
+This project implements a capacitated plant location optimization model for a multinational manufacturing company using **Python**, **Pandas**, and **PuLP**. The objective is to minimize the total monthly supply chain cost by optimally selecting plant locations, capacities, and product flows to satisfy regional demands. The model blends facility location, production planning, and transportation decisions into one integrated mathematical program.
+
+---
+
+## Business Problem
+
+A company is evaluating where to open manufacturing plants among five candidate locations (**USA, Germany, Japan, Brazil, India**) and which capacity (low or high) to choose at each. The model determines which plants to open, how much each should produce, and how to transport finished goods to meet the **demand at each region**, minimizing both fixed and variable costs (production + transportation).
+
+---
+
+## Model Summary
+
+- **Objective**: Minimize total monthly cost (fixed + variable) while fulfilling regional demand.
+- **Inputs**:
+  - Manufacturing costs per unit by origin
+  - Freight costs between origin and destination
+  - Monthly fixed costs and capacities for each site
+  - Regional demand
+- **Decision Variables**:
+  - Plant opening decisions (binary)
+  - Production and shipping quantities (continuous)
+- **Constraints**:
+  - Meet all regional demands exactly
+  - Production at each plant ≤ installed capacity
+  - Plant can only ship products if opened
+
+---
+
+## Data Files
+
+- **variable_costs.xlsx**: Manufacturing unit costs by location ($/unit)
+- **freight_costs.xlsx**: Shipping costs between sites ($/container; converted in model to $/unit)
+- **fixed_cost.xlsx**: Monthly fixed costs for each plant and capacity
+- **capacity.xlsx**: Maximum production (low/high), by location
+- **demand.xlsx**: Units required per region, per month
+
+---
+
+## Tools & Libraries
+
+- **Python 3.x**
+- **pandas** for Excel data import and manipulation
+- **PuLP** for mathematical modeling and optimization (Mixed-Integer Linear Programming)
+
+
+---
+
+## Solution Approach
+
+1. **Data Import & Transformation**
+    - Reads and processes all Excel files using pandas.
+    - Calculates total unit cost (manufacturing + shipping) for all production and demand pairs.
+2. **Model Formulation**
+    - Defines binary variables for plant opening and continuous variables for shipping quantity.
+    - Objective function combines fixed plant costs and variable (production + shipping) costs.
+3. **Constraints**
+    - Ensure all regional demand is satisfied.
+    - Ensure plant capacity is not exceeded and only active plants can ship.
+4. **Optimization**
+    - Solved using PuLP’s built-in solver.
+5. **Result Extraction**
+    - Outputs which plants to open, production and shipment plan, and total monthly cost.
+
+---
+
+## Results Summary
+
+- **Total Monthly Cost (USD)**: `$92,981,000`
+- **Open Plants**:
+    - USA: High Capacity
+    - Japan: High Capacity
+    - Brazil: Low Capacity
+    - India: High Capacity
+- **Germany**: No plant opened due to high cost.
+- **Shipping Plan**: Demand is fully met at all sites with optimal cost breakdown.
+
+---
+
